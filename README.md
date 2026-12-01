@@ -2,6 +2,8 @@
 
 A Windows app that unpacks and decrypts your own 3DS game dumps (`.3ds` / `.cci` / `.cia` / `.cxi`, bare or inside `.zip` / `.7z` / `.rar` archives) so they run in any emulator (Azahar, Lime3DS, Citra forks, Panda3DS…).
 
+> **Legal:** for games and keys you legally own and dumped yourself. No games, firmware or Nintendo keys are included. You are solely responsible for complying with the laws where you live. The authors accept no liability for misuse. Read the full [DISCLAIMER](DISCLAIMER.md) before use. Not affiliated with Nintendo.
+
 ## Use
 
 1. Download `3DS-Decryptor.exe` from [Releases](https://github.com/AMEDEOMIRO/3ds-decryptor/releases/latest) and run it (or build it yourself, see below). Windows SmartScreen may warn because the exe is unsigned: click *More info → Run anyway*.

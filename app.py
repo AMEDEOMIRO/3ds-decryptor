@@ -32,6 +32,21 @@ CARD = ("#F3F3F7", "#1E1F26")
 BG = ("#FAFAFC", "#14151A")
 
 
+TERMS = (
+    "This tool is for game dumps you made yourself from games you legally own, using keys dumped "
+    "from your own 3DS.\n\n"
+    "• It includes no games, firmware or Nintendo keys.\n"
+    "• You alone are responsible for making sure what you obtain, decrypt and run is legal where you live.\n"
+    "• The authors do not condone piracy. Using this tool with illegally obtained material is entirely "
+    "your own act and responsibility.\n"
+    "• The software is provided \"as is\" with no warranty. The authors accept no liability for any use "
+    "or misuse of it.\n"
+    "• Not affiliated with or endorsed by Nintendo.\n\n"
+    "Full terms: DISCLAIMER.md on the project's GitHub page.\n\n"
+    "Click \"I agree\" to accept these terms and continue, or \"Quit\" to close the app."
+)
+
+
 def find_default(names: list[str]) -> str:
     appdata = os.environ.get("APPDATA", "")
     roots = [APP_DIR, SETTINGS_DIR] + [os.path.join(appdata, emu, "sysdata")
@@ -207,6 +222,38 @@ class App(BaseTk):
 
         self.protocol("WM_DELETE_WINDOW", self.on_close)
         self.after(100, self.pump)
+        if not settings.get("accepted_terms"):
+            self.after(200, self.show_terms)
+
+    def show_terms(self):
+        """One-time agreement to the usage terms (full text in DISCLAIMER.md)."""
+        win = ctk.CTkToplevel(self)
+        win.title("Before you start")
+        win.geometry("540x430")
+        win.resizable(False, False)
+        win.transient(self)
+        win.configure(fg_color=BG)
+        ctk.CTkLabel(win, text="Before you start", font=ctk.CTkFont(size=20, weight="bold")).pack(
+            anchor="w", padx=24, pady=(20, 8))
+        box = ctk.CTkTextbox(win, wrap="word", fg_color=CARD, corner_radius=10, height=250)
+        box.insert("1.0", TERMS)
+        box.configure(state="disabled")
+        box.pack(fill="both", expand=True, padx=24)
+        row = ctk.CTkFrame(win, fg_color="transparent")
+        row.pack(fill="x", padx=24, pady=16)
+
+        def accept():
+            save_settings({**load_settings(), "accepted_terms": True})
+            win.grab_release()
+            win.destroy()
+
+        ctk.CTkButton(row, text="Quit", width=100, fg_color="transparent", border_width=1,
+                      border_color=("gray70", "gray30"), text_color=("gray10", "gray90"),
+                      hover_color=("gray85", "gray25"), command=self.destroy).pack(side="right", padx=(8, 0))
+        ctk.CTkButton(row, text="I agree", width=120, fg_color=ACCENT, hover_color=ACCENT_HOVER,
+                      command=accept).pack(side="right")
+        win.protocol("WM_DELETE_WINDOW", self.destroy)
+        win.after(50, win.grab_set)
 
     # ---- settings rows -------------------------------------------------
     def _row(self, parent, r, label, var, placeholder, command):
@@ -315,7 +362,7 @@ class App(BaseTk):
         if not out:
             self.status.configure(text="Choose an output folder.", text_color=ERR)
             return
-        save_settings({"keys": self.keys_var.get().strip(), "seeddb": seed_path, "output": out})
+        save_settings({**load_settings(), "keys": self.keys_var.get().strip(), "seeddb": seed_path, "output": out})
         self.start_btn.configure(state="disabled", text="Working…")
         for i in todo:
             i.set("queued", "Queued")
