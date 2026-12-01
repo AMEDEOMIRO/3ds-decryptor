@@ -4,7 +4,7 @@ A Windows app that unpacks and decrypts your own 3DS game dumps (`.3ds` / `.cci`
 
 ## Use
 
-1. Run `dist\3DS Decryptor.exe`.
+1. Download `3DS-Decryptor.exe` from [Releases](https://github.com/AMEDEOMIRO/3ds-decryptor/releases/latest) and run it (or build it yourself, see below). Windows SmartScreen may warn because the exe is unsigned: click *More info → Run anyway*.
 2. **AES keys**: pick the `aes_keys.txt` dumped from your own 3DS (for example with GodMode9 → *Build support files*). The app finds it on its own if it's next to the exe or in an emulator's `sysdata` folder. No keys ship with this app.
 3. **Seed DB** (optional): `seeddb.bin`, needed only for newer eShop titles that use seed crypto.
 4. Drop zips or ROMs on the window (or click **Browse files**). For password-protected zips (ZipCrypto or AES), enter the password.
