@@ -16,6 +16,10 @@ Notes:
 - Archives: `.zip` (incl. Deflate64 and AES), `.7z`, `.rar` (solid, password-protected, encrypted headers, multi-part: add part 1), `.tar`/`.gz`/`.xz`/`.bz2`, and archives nested inside archives. Extraction uses the bundled 7-Zip engine.
 - System titles that use the fixed system key work if your key file has a `fixedSystemKey=` line.
 
+## License
+
+MIT (see [LICENSE](LICENSE)), except the bundled 7-Zip files below.
+
 ## Third-party
 
 `vendor/7zip/` holds 7z.exe and 7z.dll from 7-Zip 26.04 by Igor Pavlov (GNU LGPL, with the unRAR restriction). The license is in `vendor/7zip/License.txt`.
