@@ -1,0 +1,16 @@
+.venv/
+build/
+dist/
+__pycache__/
+*.pyc
+*.spec
+*.part
+
+# Never commit console keys or dumps
+aes_keys.txt
+boot9.bin
+seeddb.bin
+*.3ds
+*.cci
+*.cia
+*.cxi

@@ -1,0 +1,6 @@
+customtkinter
+cryptography
+pyzipper
+tkinterdnd2
+pillow
+pyinstaller
